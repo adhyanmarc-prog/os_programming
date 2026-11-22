@@ -62,7 +62,7 @@ readelf -l procinfo
 ``` bash
 readelf -d procinfo
 ldd procinfo
-ldd procinfo_static #the output will display Outputs: "not a dynamic executable"
+ldd procinfo_static #the output will display "not a dynamic executable"
 ```
 
 
