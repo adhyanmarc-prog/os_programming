@@ -34,9 +34,9 @@ int main(void) {
 ## Lab Execution and Binary Comparision:
 1. Dynamic Linking (Default):
 ``` bash
-gcc procinfo.c -o procinfo_dynamic
-./procinfo_dynamic
-ls -lh procinfo_dynamic
+gcc procinfo.c -o procinfo
+./procinfo
+ls -lh procinfo
 ```
 2. Static Linking:
 ``` bash
@@ -44,3 +44,25 @@ gcc -static procinfo.c -o procinfo_static
 ./procinfo_static
 ls -lh procinfo_static
 ```
+
+## ELF Inspection with readelf and ldd:
+1. ELF Header(readelf -h):
+Verifies that the file is a valid ELF executable and checks CPU architecture compatibility:
+``` bash
+readelf -h procinfo
+```
+
+2. Program Headers(readelf -l):
+Inspects memory segments mapped by the OS loader:
+``` bash
+readelf -l procinfo
+```
+
+3. Dynamic Section & Dependency Tracing (readelf -d & ldd):
+``` bash
+readelf -d procinfo
+ldd procinfo
+ldd procinfo_static #the output will display Outputs: "not a dynamic executable"
+```
+
+
