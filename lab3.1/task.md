@@ -3,7 +3,7 @@ this lab documents the laboratory investigation into Linux ELF virtual memory se
 
 ## Source Code:
 ``` c
-#include <stdio.h>
+# include <stdio.h>
 
 // 1. Data Section (Initialized global data)
 int data_global_var = 0x12345678;
@@ -32,14 +32,14 @@ int main() {
 
 ## Step by step lab execution:
 
-###Task A: Building with debugging symbols:
+### Task A: Building with debugging symbols:
 Compile demo2.c with -g to preserve debugging metadata and symbol names:
 ``` bash
 gcc -g demo2.c -o demo2
 
 ```
 
-###Task B: Setting Brreakpoints and Runtime Positioning
+### Task B: Setting Brreakpoints and Runtime Positioning
 Launch GDB, set a breakpoint at line 22, and run the binary:
 ``` bash
 gdb ./demo2
@@ -53,14 +53,14 @@ run
 
 ```
 
-###Task C: Mapping Static Text and Data Section Bounds
+### Task C: Mapping Static Text and Data Section Bounds
 Query the linker-generated section layout map:
 ``` bash
 info files
 
 ```
 
-###Task D: Auditing Initialized Data Memory Layouts
+### Task D: Auditing Initialized Data Memory Layouts
 Inspect the variable addresses, raw 32-bit hex words (x/wx), and string contents (x/s):
 ``` bash
 print &data_global_var
@@ -71,7 +71,7 @@ print &text_string_literal
 
 ```
 
-###Task E: Workspace Demobilization
+### Task E: Workspace Demobilization
 Resume execution and exit GDB cleanly:
 ``` bash
 continue
