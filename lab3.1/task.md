@@ -1,4 +1,4 @@
-#Auditing of Text and Initialized Data Segments via Hardware Disassembly
+# Auditing of Text and Initialized Data Segments via Hardware Disassembly
 this lab documents the laboratory investigation into Linux ELF virtual memory segmentation—specifically isolating and inspecting the .text (executable code), .rodata (read-only string constants), and .data (initialized read-write global variables) sections using gcc and gdb.
 
 ## Source Code:
