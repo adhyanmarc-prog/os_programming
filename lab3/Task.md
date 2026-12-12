@@ -34,7 +34,18 @@ gcc data_types.c -o data_types
 ```
 
 ### Output:
+``` bash
+=== Data Type Sizes on This System ===
 
+char:    1 bytes
+short:   2 bytes
+int:     4 bytes
+long:    8 bytes
+long long: 8 bytes
+float:   4 bytes
+double:  8 bytes
+pointer: 8 bytes
+```
 ## 2. Source Code (addresses.c)
 
 Demonstrates variable memory addresses across the Data, BSS, Stack, and Heap segments using %p.
@@ -76,7 +87,12 @@ gcc addresses.c -o addresses
 ```
 
 ### output:
-
+``` bash
+Data segment (global_var) : 0x62c3dde30010
+BSS segment  (bss_var)    : 0x62c3dde30018
+Heap segment (heap_var)   : 0x62c3f33da010
+Stack segment (local_var) : 0x7ffe688a137c
+```
 
 ## 3. Source Code (data_types.c)
 
@@ -129,3 +145,14 @@ gcc memory_mapping.c -o memory_mapping
 ```
 
 ### output:
+``` bash
+=== Memory Segment Address Mapping ===
+
+Data Segment (Global Initialized)   : 0x65531a4fb010
+BSS Segment  (Global Uninitialized) : 0x65531a4fb018
+Heap Segment (Dynamically Allocated): 0x655337b9f010
+Stack Segment (Local Variable)      : 0x7ffdc1042d74
+
+=== Analysis ===
+Address difference (Stack - Heap)   : 0x1aaa894a3d64 (29319750106468 bytes)
+```
